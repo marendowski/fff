@@ -1,5 +1,9 @@
 #!/usr/bin/env bash
 
+CURRENT_EDITOR=nano
+#CURRENT_EDITOR=micro
+#CURRENT_EDITOR=vi
+
 get_os() {
     # Figure out the current operating system to set some specific variables.
     # '$OSTYPE' typically stores the name of the OS kernel.
@@ -1022,7 +1026,7 @@ open() {
             text/*|*x-empty*|*json*)
                 clear_screen
                 reset_terminal
-                "${VISUAL:-${EDITOR:-vi}}" "$1"
+                "${VISUAL:-${EDITOR:-"${CURRENT_EDITOR}"}}" "$1"
                 setup_terminal
                 redraw
             ;;
